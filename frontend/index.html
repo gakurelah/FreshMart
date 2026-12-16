@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshMart | Supermarket Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🛒 FreshMart</h2>
+    <p class="subtitle">Supermarket Management</p>
+
+    <nav>
+        <a class="active" href="#">Dashboard</a>
+        <a href="#products">Products</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#sales">Sales</a>
+        <a href="#suppliers">Suppliers</a>
+        <a href="#customers">Customers</a>
+    </nav>
+
+    <div class="sidebar-footer">FreshMart Kigali © 2026</div>
+</div>
+
+<main class="main-content">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome to FreshMart Management System</p>
+        </div>
+        <div class="admin">Administrator</div>
+    </header>
+
+    <section class="stats">
+        <div class="stat-card">
+            <h3>Total Products</h3>
+            <p id="totalProducts">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Stock Units</h3>
+            <p id="totalStock">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average Product Price</h3>
+            <p id="averagePrice">RWF 0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>System Status</h3>
+            <p id="systemStatus">Checking...</p>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="section-header">
+            <div>
+                <h2>Product Inventory</h2>
+                <p>Products currently registered in FreshMart</p>
+            </div>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search products..."
+            >
+        </div>
+
+        <div id="message">Loading products...</div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Price (RWF)</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productTable">
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        FreshMart Supermarket Management System |
+        Powered by Docker and Flask
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
