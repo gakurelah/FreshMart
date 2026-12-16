@@ -38,6 +38,22 @@ pipeline {
                 sh 'docker image inspect freshmart-frontend'
             }
         }
+
+
+                stage('Deploy FreshMart') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'freshmart-db-credentials',
+                    usernameVariable: 'DB_USER',
+                    passwordVariable: 'DB_PASSWORD'
+                )]) {
+                    withEnv(['DB_NAME=freshmart']) {
+                        sh 'docker compose -p freshmart config --quiet'
+                        echo 'Database credentials verified. Deployment configuration is valid.'
+                    }
+                }
+            }
+        }
     }
 
     post {

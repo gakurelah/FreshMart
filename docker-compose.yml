@@ -1,8 +1,6 @@
-
-services:
-
+﻿services:
   database:
-    image: postgres:16-alpine
+    build: ./database
     container_name: freshmart-database
     restart: unless-stopped
     environment:
@@ -11,7 +9,6 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
       - postgres_data:/var/lib/postgresql/data
-      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     ports:
       - "5432:5432"
     healthcheck:
