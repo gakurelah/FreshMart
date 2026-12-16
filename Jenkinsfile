@@ -14,6 +14,12 @@ pipeline {
             }
         }
 
+        stage('SAST Security Scan') {
+            steps {
+                sh 'docker run --rm --entrypoint bandit freshmart-backend -r /app -x /app/tests'
+            }
+        }
+
         stage('Automated Tests') {
             steps {
                 sh 'docker run --rm --entrypoint python freshmart-backend -m unittest discover -s tests -v'
