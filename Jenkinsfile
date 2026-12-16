@@ -48,8 +48,10 @@ pipeline {
                     passwordVariable: 'DB_PASSWORD'
                 )]) {
                     withEnv(['DB_NAME=freshmart']) {
-                        sh 'docker compose -p freshmart config --quiet'
-                        echo 'Database credentials verified. Deployment configuration is valid.'
+                       sh 'docker compose -p freshmart up -d --build'
+sh 'docker compose -p freshmart ps'
+echo 'FreshMart deployment completed.'
+
                     }
                 }
             }
