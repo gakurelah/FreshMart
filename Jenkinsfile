@@ -14,6 +14,12 @@ pipeline {
             }
         }
 
+        stage('Automated Tests') {
+            steps {
+                sh 'docker run --rm --entrypoint python freshmart-backend -m unittest discover -s tests -v'
+            }
+        }
+
         stage('Build Frontend') {
             steps {
                 sh 'docker build -t freshmart-frontend ./frontend'
